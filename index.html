@@ -7,16 +7,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Special Hitster</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;700;800&family=Nunito:wght@400;700;900&display=swap">
+<title>Special EF Hitster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@200..900&family=Nunito:wght@400;700;900&display=swap">
 <style>
-:root{--bg:#07060d;--ink:#f7f2ff;--mut:#b6abd6;--pan:#15101f;--line:#3a2d5c;--mag:#ff2e88;--cy:#19d3ff;--ye:#ffd21f;--pu:#a24cff;--hand:"Outfit",system-ui,sans-serif;--disp:"Anton",Impact,sans-serif}
+:root{--bg:#07060d;--ink:#f7f2ff;--mut:#b6abd6;--pan:#15101f;--line:#3a2d5c;--mag:#ff2e88;--cy:#19d3ff;--ye:#ffd21f;--pu:#a24cff;--hand:"Outfit",system-ui,sans-serif;--disp:"Bebas Neue","Oswald",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:hidden;position:relative;
+html,body{margin:0;min-height:100%;overflow-x:clip;overscroll-behavior-y:none;overflow-anchor:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.45 var(--hand);position:relative;
  background:radial-gradient(60% 40% at 0% 55%,#ff2e8833,transparent 70%),radial-gradient(60% 40% at 100% 50%,#19d3ff30,transparent 70%),radial-gradient(80% 30% at 50% 100%,#a24cff2a,transparent 70%),var(--bg)}
 .wrap{max-width:480px;margin:0 auto;padding:env(safe-area-inset-top) 18px calc(env(safe-area-inset-bottom) + 70px);position:relative;z-index:1}
-button{font:700 19px/1.1 var(--hand);min-height:58px;padding:0 22px;border-radius:999px;border:2.5px solid var(--cy);background:#0a0814cc;color:var(--ink);cursor:pointer;display:inline-flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 0 18px #19d3ff44,inset 0 0 12px #19d3ff22}
+button{font:500 18px/1.1 var(--hand);letter-spacing:.02em;min-height:58px;padding:0 22px;border-radius:999px;border:2.5px solid var(--cy);background:#0a0814cc;color:var(--ink);cursor:pointer;display:inline-flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 0 18px #19d3ff44,inset 0 0 12px #19d3ff22}
 button svg{flex:none}
 button.pri{background:linear-gradient(180deg,#ff4d9d,#e8106f);border-color:#ff7bb6;color:#fff;box-shadow:0 0 26px #ff2e8899,inset 0 1px 0 #ffffff55}
 button.pu{border-color:var(--pu);box-shadow:0 0 18px #a24cff55,inset 0 0 12px #a24cff22}
@@ -25,28 +25,21 @@ button:disabled{opacity:.45}button[hidden]{display:none}
 :focus-visible{outline:3px solid var(--ye);outline-offset:3px}
 header{position:relative;padding:18px 0 6px}
 #gear{position:absolute;right:0;top:16px;min-height:46px;font-size:17px;padding:0 14px;border-color:var(--pu);box-shadow:0 0 14px #a24cff66}
-.logo{margin:0;padding-top:50px;line-height:.85;position:relative;text-align:left;font-weight:400}
-.logo .sp{display:inline-block;font:800 clamp(17px,4.8vw,22px)/1 var(--hand);letter-spacing:.32em;text-transform:uppercase;color:#fff;transform:rotate(-5deg);margin-left:6px}
-.logo .cr{display:inline-block;vertical-align:middle;margin:-10px 0 0 4px;width:clamp(26px,7vw,34px);transform:rotate(14deg);filter:drop-shadow(0 0 8px #ffd21f99)}
-.logo .hiw{display:block;position:relative;transform:rotate(-5deg);margin-top:-6px}
-.logo .hiw::before{content:attr(data-t);position:absolute;left:0;top:0;font:400 clamp(76px,25vw,124px)/1 var(--disp);letter-spacing:1px;white-space:nowrap;color:transparent;text-shadow:-6px 0 22px #ff2e8899,6px 0 22px #19d3ff88}
-.logo .hi{display:inline-block;position:relative;-webkit-font-smoothing:antialiased;font:400 clamp(76px,25vw,124px)/1 var(--disp);letter-spacing:1px;white-space:nowrap;background:linear-gradient(95deg,#ff2e88 0 30%,#ff6a5c 42%,#19d3ff 56%,#5fe1ff 80%,#19d3ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.logo .br{display:block;height:7px;width:min(78vw,390px);margin:4px 0 0 4px;background:linear-gradient(90deg,var(--ye),#ff2e88);border-radius:9px;transform:rotate(-5deg)}
 main{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;padding-top:16px}
 .setup{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:22px;border:2px solid transparent;
  background:linear-gradient(#0c0916f2,#0c0916f2) padding-box,linear-gradient(90deg,var(--mag),var(--pu),var(--cy)) border-box;box-shadow:0 0 24px #ff2e8833}
 .setup[hidden]{display:none}
 .setup .dot{width:58px;height:58px}
-.setup b{font:700 18px/1.25 var(--hand)}.setup span{color:var(--mut);font:400 15px/1.35 var(--hand)}
+.setup b{font:500 17px/1.25 var(--hand)}.setup span{color:var(--mut);font:300 15px/1.35 var(--hand)}
 .setup button{margin-top:8px;border-color:var(--mag);box-shadow:0 0 14px #ff2e8866;min-height:42px;font-size:17px}
 .stage{position:relative;width:100%;display:grid;place-items:center;padding:8px 0}
 .eq{position:absolute;top:8%;bottom:18%;display:flex;gap:7px;align-items:flex-end;z-index:-1}
-.eq.l{left:-18px}.eq.r{right:-18px;flex-direction:row-reverse}
+.eq.l{left:-8px}.eq.r{right:-8px;flex-direction:row-reverse}.stage{overflow:visible;contain:layout}
 .eq i{width:20px;background:repeating-linear-gradient(to top,var(--c) 0 9px,transparent 9px 13px);opacity:.85;filter:drop-shadow(0 0 6px var(--c));transform-origin:bottom}
 .eq.l i{--c:var(--mag)}.eq.r i{--c:var(--cy)}
 body.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
 @keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-.disc{width:min(80vw,340px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;cursor:pointer;
+.disc{width:min(80vw,340px,46svh);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;cursor:pointer;
  background:repeating-radial-gradient(circle,#0b0910 0 2px,#17141f 2px 4px);box-shadow:-24px 0 60px #ff2e8877,24px 0 60px #19d3ff77,0 0 0 3px #ffffff14}
 .disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#ff2e88aa,transparent 22%,#ffffff22 30%,transparent 40%,#19d3ffaa 55%,transparent 75%,#ffffff1a 85%,#ff2e88aa);mix-blend-mode:screen;opacity:.8}
 .disc::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid transparent;border-top-color:var(--cy);border-left-color:var(--mag);opacity:0}
@@ -55,32 +48,36 @@ body.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
 .hub{position:relative;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0a0810 0 60%,#120e1b 61%);display:grid;place-items:center;box-shadow:0 0 0 6px #0b0910}
 .hub::before{content:"";position:absolute;inset:12%;border-radius:50%;border:5px solid var(--mag);box-shadow:0 0 18px var(--mag),inset 0 0 14px #ff2e8866}
 .hub svg{width:34%;filter:drop-shadow(0 0 8px var(--mag))}
-#cnt{position:absolute;font:400 clamp(38px,12vw,58px)/1 var(--disp);color:#fff;text-shadow:0 0 14px var(--mag)}
+#cnt{position:absolute;font:400 clamp(44px,14vw,66px)/1 var(--disp);letter-spacing:2px;color:#fff;text-shadow:0 0 14px var(--mag)}
 .disc.on .hub svg{opacity:0}
-#msg{position:relative;margin:-34px 0 0;padding:12px 26px;font:italic 800 clamp(19px,5.6vw,25px)/1.2 var(--hand);color:#fff;max-width:100%;transform:rotate(-4deg);
+#msg{position:relative;margin:-34px 0 0;padding:12px 26px;min-height:calc(2.4em + 24px);display:flex;align-items:center;justify-content:center;font:300 clamp(18px,5.2vw,23px)/1.25 var(--hand);letter-spacing:.03em;color:#fff;max-width:100%;transform:rotate(-4deg);
  background:linear-gradient(100deg,transparent 0,#000 6% 94%,transparent 100%);text-shadow:0 2px 0 #000}
 #msg::after{content:"";position:absolute;left:8%;right:6%;bottom:2px;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--mag),var(--pu),var(--cy));transform:skewX(-30deg)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
 .btns .pri,.btns #play,.btns #pause{flex:1 1 150px}
 .seg{display:flex;width:100%;border-radius:999px;padding:4px;border:2px solid transparent;background:linear-gradient(#0a0814,#0a0814) padding-box,linear-gradient(90deg,var(--cy),var(--pu),var(--mag)) border-box}
 .seg label{flex:1;position:relative}.seg input{position:absolute;opacity:0}
-.seg span{display:flex;gap:6px;align-items:center;justify-content:center;padding:10px 6px;border-radius:999px;font:600 clamp(13px,3.7vw,16px)/1.1 var(--hand);cursor:pointer;white-space:nowrap}
+.seg span{display:flex;gap:6px;align-items:center;justify-content:center;padding:10px 6px;border-radius:999px;font:400 clamp(13px,3.6vw,15px)/1.1 var(--hand);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.seg input:checked+span{font-weight:500}
 .seg input:checked+span{background:var(--cy);color:#06121a;box-shadow:0 0 16px #19d3ff99}
 .seg input:focus-visible+span{outline:3px solid var(--ye)}
-#sol{border-radius:18px;padding:12px 20px;border:2px solid var(--pu);box-shadow:0 0 18px #a24cff55;background:#0c0916;font-family:var(--hand)}#sol b{display:block;font:400 26px/1.1 var(--disp);letter-spacing:.5px}#sol[hidden]{display:none}
+#sol{font-weight:300;border-radius:18px;padding:12px 20px;border:2px solid var(--pu);box-shadow:0 0 18px #a24cff55;background:#0c0916;font-family:var(--hand)}#sol b{display:block;font:400 30px/1.05 var(--disp);letter-spacing:1px;letter-spacing:.5px}#sol[hidden]{display:none}
 .floor{position:fixed;left:0;right:0;bottom:0;height:90px;display:flex;gap:5px;align-items:flex-end;justify-content:space-between;padding:0 4px;opacity:.55;pointer-events:none;z-index:0;
  -webkit-mask:linear-gradient(to top,#000 30%,transparent);mask:linear-gradient(to top,#000 30%,transparent)}
 .floor i{flex:1;background:repeating-linear-gradient(to top,var(--c) 0 6px,transparent 6px 9px);transform-origin:bottom}
 body.playing .floor i{animation:eq 1.1s ease-in-out infinite alternate}
+body.mic .eq i,body.mic .floor i{animation:none!important;transition:transform 70ms linear}
+.disc{--p:0;transform:scale(calc(1 + var(--p)*.025))}
+.disc{box-shadow:-24px 0 calc(60px + var(--p)*50px) #ff2e8877,24px 0 calc(60px + var(--p)*50px) #19d3ff77,0 0 0 3px #ffffff14!important}
 #cam{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
 #cam[hidden]{display:none}
 .vbox{position:relative;width:min(92vw,460px);aspect-ratio:3/4;max-height:62vh;overflow:hidden;border-radius:18px;background:#16121f}
 .vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vbox .fr{position:absolute;left:50%;top:50%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid var(--mag);border-radius:20px;box-shadow:0 0 0 100vmax #0006,0 0 20px var(--mag)}
-#cam p{color:#fff;margin:0;text-align:center;max-width:30em;font:600 18px/1.3 var(--hand)}
+#cam p{color:#fff;margin:0;text-align:center;max-width:30em;font:300 18px/1.3 var(--hand)}
 dialog{background:var(--pan);color:var(--ink);border:2px solid var(--pu);border-radius:20px;padding:20px;width:min(560px,94vw);max-height:90vh;box-shadow:0 0 40px #a24cff55}dialog::backdrop{background:#000b}
-dialog button{font:800 16px/1.1 Nunito,sans-serif;min-height:46px}
-h2{font:400 28px/1.1 var(--disp);letter-spacing:.5px;margin:0 0 10px}
+dialog{font-family:var(--hand);font-weight:300}dialog b,summary,label.f{font-weight:500}dialog button{font:500 16px/1.1 var(--hand);min-height:46px}
+h2{font:400 34px/1 var(--disp);letter-spacing:1.5px;margin:0 0 10px}
 label.f{display:grid;gap:5px;font-weight:700;font-size:15px;margin:12px 0}
 input[type=text],select{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:6px 12px;width:100%}
 .radio{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}.radio input{width:22px;height:22px;accent-color:var(--mag);margin-top:2px}
@@ -90,14 +87,84 @@ details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1
 #emb{position:fixed;left:0;bottom:0;width:320px;height:80px;opacity:0;pointer-events:none;z-index:-1}
 @media (display-mode:standalone){.wrap,.floor{animation:fadein .35s ease-out both}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* SPECIAL HITSTER — Neon Studio */
+[hidden]{display:none!important}
+:root{--bg:#090b15;--pan:#141726;--ink:#f7f8ff;--mut:#a6abc2;--line:#30354c}
+body{background:radial-gradient(ellipse at 12% 35%,#ff2e8817,transparent 48%),radial-gradient(ellipse at 100% 48%,#19d3ff14,transparent 48%),linear-gradient(160deg,#111020,#090b15 65%)}
+.wrap{padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 52px)}
+header{padding:8px 0 0}
+#gear{top:0;right:0;width:42px;height:42px;min-height:42px;padding:0;border:1px solid #ffffff25;background:#ffffff09;box-shadow:none;border-radius:12px}
+main{gap:14px;padding-top:18px}
+button{border-radius:14px;border:1px solid #19d3ff70;min-height:52px;font:600 16px/1.15 var(--hand);background:#121828;box-shadow:none;padding:0 16px}
+button.pri{background:linear-gradient(110deg,#ff398d,#dc237f);border:1px solid #ff85ba;color:#fff;box-shadow:0 6px 24px #ff2e8838}
+button.pu{background:#211735;border-color:#a24cff88;box-shadow:none}
+button:active:not(:disabled){filter:brightness(1.2)}
+.stage{padding:10px 0;isolation:isolate}
+.disc{width:min(77vw,320px,43svh);background:repeating-radial-gradient(circle,#11121a 0 1px,#252631 1px 2px,#0b0c13 2px 4px);box-shadow:0 0 0 1px #ffffff35,0 0 0 5px #0b0d17,-12px 0 calc(32px + var(--p)*32px) #ff2e8844,12px 0 calc(32px + var(--p)*32px) #19d3ff44!important}
+.disc::before{background:conic-gradient(from 25deg,transparent 0%,#b8c5ff30 9%,transparent 19%,#ff2e8866 32%,transparent 43%,#19d3ff66 70%,transparent 82%,#ffffff22 91%,transparent);opacity:.85}
+.disc::after{inset:-6px;border-width:2px;border-right-color:#a24cff55}
+.hub{width:37%;background:radial-gradient(circle,#171727,#0c0e18);box-shadow:0 0 0 2px #ffffff20,0 0 0 7px #080a12}
+.hub::before{inset:9%;border:2px solid #ff2e88;box-shadow:0 0 14px #ff2e8855}
+#cnt{font-variant-numeric:tabular-nums;letter-spacing:1px}
+.eq{gap:4px;opacity:.65}.eq.l{left:0}.eq.r{right:0}.eq i{width:9px;filter:none;background:repeating-linear-gradient(to top,var(--c) 0 5px,transparent 5px 8px)}
+#msg{margin:0;padding:0 6px;width:100%;height:3em;min-height:3em;transform:none;background:none;text-shadow:none;font:400 clamp(15px,4.4vw,19px)/1.4 var(--hand);color:var(--mut);letter-spacing:0}
+#msg::after{display:none}
+#msg{height:auto;overflow-wrap:anywhere}
+#msg{width:fit-content;max-width:98%;min-height:0;margin: .65em 0;padding:0 4px 8px;transform:rotate(-2.6deg);font:italic 800 clamp(14px,4.35vw,20px)/1.2 var(--hand);letter-spacing:-.025em;color:#fff;text-align:center;text-wrap:balance}
+#msg:not(:empty)::after{display:block;transform:none;border-radius:0;content:"";position:absolute;left:1%;width:99%;bottom:0;height:5px;background:linear-gradient(98deg,#ff006e,#cf00ff 42%,#008fff 74%,#00ffeb);clip-path:polygon(0 60%,19% 10%,87% 0,100% 26%,84% 47%,94% 78%,35% 64%,2% 100%)}
+
+.btns{gap:8px}.btns .pri,.btns #play,.btns #pause{flex:1 1 125px}
+.seg{border-radius:15px;border:2px solid transparent;background:linear-gradient(#121425,#0a0c19) padding-box,linear-gradient(90deg,#ff298c,#a24cff 48%,#00f2dd) border-box;padding:4px;gap:3px;box-shadow:0 2px 0 #090717}
+.seg span svg{color:#43efdc}
+.seg input:checked+span svg{color:inherit}
+.seg input:focus-visible+span{outline:2px solid #fff;outline-offset:1px}
+.seg span{border-radius:9px;flex-direction:column;gap:5px;white-space:normal;text-align:center;min-height:48px;padding:6px 2px;font:500 clamp(11px,3.3vw,14px)/1.15 var(--hand)}
+.seg input:checked+span{background:linear-gradient(110deg,#00d9d3,#55ffe6);color:#041b23;box-shadow:inset 0 -2px #008b90;font-weight:750}
+#again,#reveal{width:100%}#sol{width:100%;border-radius:14px;box-shadow:none}
+.setup{grid-template-columns:38px 1fr;padding:12px;gap:10px;border-radius:14px}.setup .dot{width:38px;height:38px}.setup>svg:last-child{display:none}
+.floor{height:58px;opacity:.28;gap:4px}
+@media(max-height:700px){main{gap:10px;padding-top:10px}.stage{padding:6px 0}.disc{width:min(72vw,290px,38svh)}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+ 
+.logo{margin:0;padding:0 0 7px;line-height:1}
+.logo .sp{display:inline-block;margin-left:4%;transform:rotate(-4deg);font:800 15px/1 system-ui,sans-serif;letter-spacing:.39em;text-transform:uppercase;vertical-align:middle}
+.logo .sp b{display:inline-block;margin-left:-.22em;padding:.16em .31em .16em .38em;letter-spacing:.045em;font:italic 950 1.24em/1 system-ui,sans-serif;color:#211403;background:linear-gradient(112deg,#efa111,#ffe683 44%,#ffb70c);clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)}
+.logo .cr{vertical-align:middle;width:54px;margin-left:6px;transform:rotate(10deg) translateY(-4px)}
+.logo .hiw{display:block;margin:7px 1% 10px;transform:rotate(-4deg) skewX(-5deg)}
+.logo .hi{display:block;width:100%}
+.logo .br{display:block;transform:rotate(-4deg);margin:0 1%;height:3px;background:linear-gradient(90deg,#ff0060 32%,transparent 32% 34%,#ca00ff 34% 64%,transparent 64% 66%,#00eaff 66% 91%,transparent 91% 93%,#ffbf15 93%)}
+
+.eq{gap:4px;opacity:.95;top:5%;bottom:12%}
+.eq i{width:clamp(7px,2.7vw,13px);background:repeating-linear-gradient(to top,var(--c) 0 7px,transparent 7px 10px);filter:drop-shadow(0 0 5px var(--c))}
+.floor{height:82px;opacity:.72;gap:4px;mask:linear-gradient(to top,#000 45%,transparent);-webkit-mask:linear-gradient(to top,#000 45%,transparent)}
+.floor i{--c:#a24cff;filter:drop-shadow(0 0 4px var(--c))}
+.floor i:nth-child(3n){--c:#ff2e88}.floor i:nth-child(3n + 1){--c:#19d3ff}
+body.mic .eq i,body.mic .floor i{animation:none!important;transition:transform 70ms linear}
+@media(max-height:700px){.floor{height:62px}}
+
+@media(max-width:350px){.logo .sp{font-size:13px}.logo .cr{width:44px;margin-left:1px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <h1 class="logo" aria-label="Special Hitster"><span class="sp">Special</span><svg class="cr" viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30 2 8l12 10L24 2l10 16L46 8l-2 22z" fill="none" stroke="#ffd21f" stroke-width="3.5" stroke-linejoin="round"/></svg><span class="hiw" data-t="HITSTER"><span class="hi">HITSTER</span></span><span class="br"></span></h1>
- <button id="gear" aria-label="Einstellungen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button>
+ <h1 class="logo" aria-label="Special EF Hitster"><span class="sp">Special <b>EF</b></span><svg class="cr" viewBox="0 0 80 58" aria-hidden="true">
+<defs><linearGradient id="crownNeon" x2="1" y2=".24"><stop stop-color="#b36706"/><stop offset=".23" stop-color="#ffe477"/><stop offset=".4" stop-color="#e89707"/><stop offset=".6" stop-color="#ffdb4a"/><stop offset=".83" stop-color="#ffbd13"/><stop offset="1" stop-color="#995304"/></linearGradient></defs>
+<path fill="#814000" d="M5 15 23 27 40 6 57 27 75 15 66 48H14Z"/>
+<path fill="url(#crownNeon)" stroke="#ffce46" d="M5 14 23 25 40 5 57 25 75 14 66 42H14Z"/>
+<path fill="#ba6200" d="M5 14 23 25 17 38ZM75 14 57 25 63 38ZM40 5 55 38 40 34Z"/>
+<path fill="#ffeb88" d="M23 25 40 5 26 38ZM57 25 75 14 62 32Z"/>
+<path fill="#673404" stroke="#ffe073" stroke-width="1.5" d="M40 17 49 29 40 39 31 29Z"/>
+<path fill="#ffc31e" d="M40 20 46 29 40 35 34 29Z"/><path fill="#fff1a0" d="M40 20V29H34Z"/>
+<rect x="13" y="42" width="54" height="12" rx="3" fill="#864300"/>
+<rect x="13" y="41" width="54" height="10" rx="2" fill="url(#crownNeon)" stroke="#ffd04a"/>
+<path stroke="#924c00" stroke-width="2" d="M17 46H63"/>
+<g fill="url(#crownNeon)" stroke="#ffda59"><circle cx="5" cy="13" r="3.5"/><circle cx="75" cy="13" r="3.5"/><circle cx="40" cy="6" r="4.5"/></g>
+<path fill="#ffed92" d="M40 42 45 46 40 50 35 46Z"/></svg><span class="hiw"><svg class="hi" viewBox="0 0 402 89" aria-hidden="true"><defs><linearGradient id="shFace" x2="1" y2=".12"><stop stop-color="#ff004c"/><stop offset=".27" stop-color="#ff008d"/><stop offset=".47" stop-color="#e000ff"/><stop offset=".60" stop-color="#902aff"/><stop offset=".78" stop-color="#008fff"/><stop offset="1" stop-color="#00fffa"/></linearGradient><path id="shType" fill-rule="evenodd" d="M0 0H19V32H38V0H57V84H38V50H19V84H0Z M64 0H83V84H64Z M90 0H146V18H128V84H108V18H90Z M165 0H209V18H172V32H197L209 44V72L197 84H153V66H190V50H165L153 38V12Z M216 0H272V18H254V84H234V18H216Z M279 0H330V18H298V33H326V50H298V66H330V84H279Z M337 0H383L395 12V43L384 54L398 84H376L364 55H356V84H337Z M356 18V38H376V18Z"/></defs><use href="#shType" x="3.0" y="4" fill="#220930"/><use href="#shType" x="2.25" y="3" fill="#370c49"/><use href="#shType" x="1.5" y="2" fill="#54125e"/><use href="#shType" x="0.75" y="1" fill="#751173"/><use href="#shType" x="0.0" y="0" fill="url(#shFace)"/></svg></span><span class="br"></span></h1>
+ <button id="gear" aria-label="Einstellungen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="m10 2-.7 3-2 .9-2.7-1.6-2 3.5L5 10v4l-2.4 2.2 2 3.5 2.7-1.6 2 .9.7 3h4l.7-3 2-.9 2.7 1.6 2-3.5L19 14v-4l2.4-2.2-2-3.5-2.7 1.6-2-.9L14 2z" stroke-linejoin="round"/></svg></button>
 </header>
 <main>
  <button id="inst" hidden style="width:100%;border-color:var(--ye);box-shadow:0 0 16px #ffd21f66"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ye)" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Als App installieren</button>
@@ -112,7 +179,7 @@ details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1
  </div>
  <p id="msg">Karte ziehen, scannen, zuhören!</p>
  <div class="btns">
-  <button class="pri" id="scan"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M3 5v14l9-7zM12 5v14l9-7z"/></svg><span id="scanT">Karte scannen</span></button>
+  <button class="pri" id="scan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5M3 12h18"/></svg><span id="scanT">Karte scannen</span></button>
   <button id="play" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Abspielen</button>
   <button id="pause" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Pause</button>
  </div>
@@ -143,6 +210,12 @@ details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1
   <div class="btns" style="justify-content:flex-start;margin-top:12px"><button class="pri sm" id="login">Mit Spotify verbinden</button><button class="sm" id="logout">Trennen</button></div>
   <label class="f">Abspielen auf<select id="devSel"><option value="">Automatisch (dieses Handy)</option></select></label>
   <button class="sm" id="devBtn">Geräte suchen</button>
+  <div id="shareBox" hidden style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center">
+   <b>Weiteres Handy einrichten</b>
+   <p class="mut" style="margin:6px 0 10px;font-size:14px">Mit dem anderen Handy diesen Code mit der normalen Kamera scannen. Es öffnet direkt den Player und übernimmt die Client ID – dort nur noch „Mit Spotify verbinden“ tippen.</p>
+   <canvas id="shareQR" width="240" height="240" style="width:200px;height:200px;background:#fff;border-radius:12px"></canvas>
+   <div class="btns" style="margin-top:10px"><button class="sm" id="shareBtn">Link teilen</button><button class="sm" id="shareCpy">Link kopieren</button></div>
+  </div>
   <details><summary>Einrichtung Schritt für Schritt</summary><ol>
    <li>Am Computer <b>developer.spotify.com/dashboard</b> öffnen und mit deinem Spotify-Konto (Premium) anmelden.</li>
    <li>„Create app“: Name z. B. „Kinder-Hitster“, Beschreibung beliebig.</li>
@@ -153,6 +226,7 @@ details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1
    <li>Hier „Mit Spotify verbinden“ tippen und zustimmen.</li>
   </ol></details>
  </div>
+ <div class="radio" style="margin-top:16px"><input type="checkbox" id="viz"><label for="viz"><b>Visualizer im Takt der Musik</b><br><span class="mut">Die Balken reagieren auf die Musik aus dem Lautsprecher. Dafür hört der Player über das Mikrofon mit – nur während ein Song läuft. Nichts wird aufgenommen, gespeichert oder gesendet.</span></label></div>
  <div class="btns" style="justify-content:flex-end;margin-top:16px"><button id="setX">Fertig</button></div>
 </dialog>
 <div id="emb" aria-hidden="true"><div id="embEl"></div></div>
@@ -175,7 +249,7 @@ function parse(txt){txt=String(txt||'').trim();try{const m=/[#&?]k=([A-Za-z0-9_-
 
 /* ---------- Anzeige ---------- */
 const msg=t=>$('#msg').textContent=t;
-function ui(){const has=!!cur;$('#setup').hidden=!(cfg.via==='app'&&!LS.get('tok',null)?.rt);$('#play').hidden=!has||playing;$('#pause').hidden=!playing;$('#again').hidden=!has||cfg.mode==='start';$('#reveal').hidden=!has;$('#disc').classList.toggle('on',playing);
+function ui(){const has=!!cur;vizSync();$('#setup').hidden=!(cfg.via==='app'&&!LS.get('tok',null)?.rt);$('#play').hidden=!has||playing;$('#pause').hidden=!playing;$('#again').hidden=!has||cfg.mode==='start';$('#reveal').hidden=!has;$('#disc').classList.toggle('on',playing);
  $('#cnt').textContent=playing&&cfg.mode!=='full'?Math.ceil(left):'';$('#scanT').textContent=has?'Nächste Karte':'Karte scannen';document.body.classList.toggle('playing',playing)}
 function stopTimer(){clearInterval(timer);timer=0}
 function startTimer(){stopTimer();if(cfg.mode==='full'){ui();return}const t0=Date.now(),l0=left;timer=setInterval(()=>{left=Math.max(0,l0-(Date.now()-t0)/1000);if(left<=0){stopTimer();doPause(true);msg('Zeit ist um! Wann ist der Song erschienen?')}ui()},200);ui()}
@@ -212,13 +286,19 @@ async function trackOf(c){if(c.info)return c.info;let id=c.id,t=null;
   const r=await api('GET','/search?'+new URLSearchParams({q:`track:${c.t} artist:${c.a}`,type:'track',limit:'1'}));t=r?.tracks?.items?.[0];
   if(!t){const r2=await api('GET','/search?'+new URLSearchParams({q:`${c.t} ${c.a}`,type:'track',limit:'1'}));t=r2?.tracks?.items?.[0]}
   if(!t)throw new Error('Song auf Spotify nicht gefunden.');id=t.id}
- else if(cfg.via==='app')t=await api('GET','/tracks/'+id);
+ else if(cfg.via==='app'){try{t=await api('GET','/tracks/'+id)}catch(e){t=null}}
  c.info={id,dur:t?.duration_ms||0,name:t?.name||c.t||'',artist:t?(t.artists||[]).map(a=>a.name).join(', '):(c.a||'')};return c.info}
-function startPos(dur){if(cfg.mode!=='rand'||!dur||dur<70000)return 0;const a=dur*.12,b=dur-36000;return Math.floor(a+Math.random()*Math.max(0,b-a))}
+function startPos(dur){if(cfg.mode!=='rand')return 0;if(!dur)return Math.floor(20000+Math.random()*60000);if(dur<45000)return 0;if(dur<70000)return Math.floor(Math.random()*(dur-32000));const a=dur*.1,b=dur-35000;return Math.floor(a+Math.random()*Math.max(0,b-a))}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- Wiedergabe: Spotify-App ---------- */
-async function playApp(){const i=await trackOf(cur);const dev=await device();
- await api('PUT','/me/player/play?device_id='+encodeURIComponent(dev),{uris:['spotify:track:'+i.id],position_ms:startPos(i.dur)});cur.dev=dev}
+async function playApp(){const i=await trackOf(cur);const dev=await device(),q='device_id='+encodeURIComponent(dev);
+ let pos=startPos(i.dur);
+ await api('PUT','/me/player/play?'+q,{uris:['spotify:track:'+i.id],position_ms:pos});cur.dev=dev;
+ if(cfg.mode!=='rand')return;
+ // Viele Android-Handys ignorieren die Startposition beim ersten Abspielen: Länge nachladen und gezielt springen
+ for(let k=0;k<6;k++){await sleep(400);try{const st=await api('GET','/me/player');if(st?.item?.id===i.id||st?.is_playing){if(!i.dur&&st?.item?.duration_ms){i.dur=st.item.duration_ms;pos=startPos(i.dur)}break}}catch(e){break}}
+ try{if(pos>0)await api('PUT','/me/player/seek?position_ms='+pos+'&'+q)}catch(e){}}
 
 /* ---------- Wiedergabe: Browser ---------- */
 let embP=null,ctrl=null,embDur=0,seekTo=-1,embReady=null;
@@ -279,16 +359,67 @@ const discAct=()=>{if(!cur){openCam();return}if(playing)doPause();else $('#play'
 
 /* ---------- Einstellungen ---------- */
 function alertSet(t){$('#set').showModal();$('#st').textContent=t}
-function renderSet(){$('#viaApp').checked=cfg.via==='app';$('#viaWeb').checked=cfg.via==='web';$('#appBox').hidden=cfg.via!=='app';$('#cid').value=cfg.cid;$('#redir').textContent=REDIR;
+function renderSet(){renderShare();$('#viz').checked=!!cfg.viz;$('#viaApp').checked=cfg.via==='app';$('#viaWeb').checked=cfg.via==='web';$('#appBox').hidden=cfg.via!=='app';$('#cid').value=cfg.cid;$('#redir').textContent=REDIR;
  const t=LS.get('tok',null);$('#st').textContent=cfg.via!=='app'?'Browser-Modus aktiv.':t?.rt?'Verbunden mit Spotify ✓':'Noch nicht verbunden.'}
 $('#gear').onclick=$('#setupBtn').onclick=()=>{renderSet();$('#set').showModal()};$('#set').addEventListener('close',ui);$('#setX').onclick=()=>$('#set').close();
 document.querySelectorAll('input[name=via]').forEach(r=>r.onchange=()=>{cfg.via=r.value;saveCfg();if(cur)cur.info=null;renderSet()});
 $('#cid').onchange=e=>{cfg.cid=e.target.value.trim();saveCfg()};
+$('#viz').onchange=async e=>{cfg.viz=e.target.checked;saveCfg();if(!cfg.viz){micStop();return}
+ try{const AC=window.AudioContext||window.webkitAudioContext;mic=mic||{};mic.ctx=mic.ctx||new AC();await mic.ctx.resume().catch(()=>{});
+  const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());$('#st').textContent='Mikrofon erlaubt – die Balken tanzen ab jetzt im Takt.';vizSync()}
+ catch(err){cfg.viz=false;saveCfg();e.target.checked=false;$('#st').textContent='Mikrofon nicht erlaubt. In Chrome: Schloss-Symbol → Berechtigungen → Mikrofon.'}};
 $('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText(REDIR);$('#cpy').textContent='Kopiert'}catch(e){}};
 $('#login').onclick=()=>{cfg.cid=$('#cid').value.trim();saveCfg();login()};
 $('#logout').onclick=()=>{LS.set('tok',null);renderSet()};
 $('#devBtn').onclick=async()=>{const s=$('#devSel');try{const d=(await api('GET','/me/player/devices'))?.devices||[];s.innerHTML='<option value="">Automatisch (dieses Handy)</option>'+d.map(x=>`<option value="${x.id.replace(/[^A-Za-z0-9]/g,'')}">${x.name.replace(/[<>&"]/g,'')} (${x.type.replace(/[<>&"]/g,'')})</option>`).join('');s.value=cfg.dev;$('#st').textContent=d.length?d.length+' Gerät(e) gefunden.':'Kein Gerät gefunden – Spotify-App kurz öffnen.'}catch(e){$('#st').textContent=e.message}};
 $('#devSel').onchange=e=>{cfg.dev=e.target.value;saveCfg()};
+
+/* ---------- Visualizer per Mikrofon ---------- */
+let mic=null,micBusy=false;
+function vizSync(){if(cfg.viz&&playing&&document.visibilityState==='visible')micStart();else micStop()}
+async function micStart(){if(micBusy||mic?.stream)return;micBusy=true;
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  if(!(cfg.viz&&playing)){stream.getTracks().forEach(t=>t.stop());micBusy=false;return}
+  mic=mic||{};mic.ctx=mic.ctx||new(window.AudioContext||window.webkitAudioContext)();try{await mic.ctx.resume()}catch(e){}
+  mic.src=mic.ctx.createMediaStreamSource(stream);mic.an=mic.ctx.createAnalyser();mic.an.fftSize=1024;mic.an.smoothingTimeConstant=.55;mic.src.connect(mic.an);
+  mic.data=new Uint8Array(mic.an.frequencyBinCount);mic.stream=stream;mic.bars=[...document.querySelectorAll('.eq i,.floor i')];mic.avg=0;mic.p=0;
+  document.body.classList.add('mic');mic.raf=requestAnimationFrame(vizLoop)}
+ catch(e){cfg.viz=false;saveCfg();if($('#viz'))$('#viz').checked=false;msg('Ohne Mikrofon-Erlaubnis tanzen die Balken frei – nicht im Takt.')}
+ micBusy=false}
+function micStop(){if(!mic?.stream)return;mic.stream.getTracks().forEach(t=>t.stop());try{mic.src.disconnect()}catch(e){}mic.stream=null;cancelAnimationFrame(mic.raf);
+ document.body.classList.remove('mic');mic.bars.forEach(b=>b.style.transform='');$('#disc').style.setProperty('--p',0)}
+function vizLoop(){if(!mic?.stream)return;const d=mic.data,an=mic.an;an.getByteFrequencyData(d);
+ const top=Math.floor(d.length*.55),N=mic.bars.length,eqN=document.querySelectorAll('.eq i').length;
+ const band=(f0,f1)=>{const a=Math.max(1,Math.floor(2*Math.pow(top/2,f0))),b=Math.max(a+1,Math.floor(2*Math.pow(top/2,f1)));let s=0;for(let i=a;i<b&&i<d.length;i++)s+=d[i];return s/(b-a)/255};
+ mic.bars.forEach((el,k)=>{let f;if(k<eqN){const j=k%(eqN/2);f=j/(eqN/2)}else{const m=k-eqN,n=N-eqN,c=Math.abs(m-(n-1)/2)/((n-1)/2);f=c}
+  const v=band(f*.92,f*.92+.08);el.style.transform=`scaleY(${(.08+.92*Math.pow(v,1.25)).toFixed(3)})`});
+ const bass=band(0,.18);mic.avg=mic.avg*.93+bass*.07;
+ if(bass>.35&&bass>mic.avg*1.28)mic.p=1;else mic.p*=.86;$('#disc').style.setProperty('--p',mic.p.toFixed(3));
+ mic.raf=requestAnimationFrame(vizLoop)}
+
+/* ---------- Beim Schließen anhalten ---------- */
+function pauseNow(){if(!playing)return;stopTimer();playing=false;
+ if(cfg.via==='app'&&cur?.dev){const t=LS.get('tok',null);if(t?.at)try{fetch('https://api.spotify.com/v1/me/player/pause?device_id='+encodeURIComponent(cur.dev),{method:'PUT',headers:{Authorization:'Bearer '+t.at},keepalive:true}).catch(()=>{})}catch(e){}}
+ else try{ctrl&&ctrl.pause()}catch(e){}
+ ui();msg('Pausiert – tippe auf „Abspielen“, um weiterzuhören.')}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pauseNow()});
+addEventListener('pagehide',pauseNow);
+
+/* ---------- Weiteres Handy per QR ---------- */
+const setupLink=()=>REDIR+'#setup='+b64u(new TextEncoder().encode(JSON.stringify({cid:cfg.cid,mode:cfg.mode,viz:!!cfg.viz})));
+let qrLibP=null;const loadQR=()=>qrLibP||(qrLibP=new Promise((res,rej)=>{if(window.qrcode)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)}));
+async function renderShare(){const ok=cfg.via==='app'&&/^[0-9a-f]{32}$/i.test(cfg.cid);$('#shareBox').hidden=!ok;if(!ok)return;
+ try{await loadQR();const q=qrcode(0,'M');q.addData(setupLink());q.make();const cv=$('#shareQR'),x=cv.getContext('2d'),n=q.getModuleCount(),m=4,c=Math.floor(cv.width/(n+2*m)),o=Math.floor((cv.width-c*n)/2);
+  x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(o+k*c,o+r*c,c,c)}catch(e){$('#shareQR').hidden=true}
+ $('#shareBtn').hidden=!navigator.share}
+$('#shareBtn').onclick=async()=>{try{await navigator.share({title:'Special EF Hitster',text:'Hitster-Player einrichten:',url:setupLink()})}catch(e){}};
+$('#shareCpy').onclick=async()=>{try{await navigator.clipboard.writeText(setupLink());$('#shareCpy').textContent='Kopiert'}catch(e){$('#st').textContent=setupLink()}};
+function takeSetup(){const m=/[#&]setup=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return false;
+ try{let p=m[1].replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p),c=>c.charCodeAt(0))));
+  if(/^[0-9a-f]{32}$/i.test(d.cid||'')){cfg.cid=d.cid;cfg.via='app';if(d.mode)cfg.mode=d.mode;if('viz' in d)cfg.viz=!!d.viz;saveCfg()}}catch(e){}
+ history.replaceState(null,'',REDIR);
+ document.querySelectorAll('input[name=mode]').forEach(r=>r.checked=r.value===cfg.mode);
+ renderSet();$('#set').showModal();$('#st').textContent=LS.get('tok',null)?.rt?'Einstellungen übernommen ✓':'Client ID übernommen ✓ – jetzt nur noch „Mit Spotify verbinden“ tippen.';return true}
 
 /* ---------- Installieren ---------- */
 let instEv=null;
@@ -299,6 +430,7 @@ $('#inst').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.
 
 /* ---------- Start ---------- */
 (async()=>{
+ takeSetup();
  await finishLogin();
  const pend=location.hash;
  if(cfg.via==='app'&&!LS.get('tok',null)?.rt){if(/[#&]k=/.test(pend))sessionStorage.setItem('khp.pend',pend);msg('Willkommen! Tippe auf „Jetzt einrichten“.')}
