@@ -208,7 +208,7 @@ body.mic .eq i,body.mic .floor i{animation:none!important;transition:transform 7
   <label class="f">Spotify Client ID<input type="text" id="cid" autocomplete="off" spellcheck="false" placeholder="32 Zeichen aus dem Spotify-Dashboard"></label>
   <p style="font-size:14px;margin:0">Redirect URI für das Dashboard: <code id="redir"></code> <button class="sm" id="cpy">Kopieren</button></p>
   <div class="btns" style="justify-content:flex-start;margin-top:12px"><button class="pri sm" id="login">Mit Spotify verbinden</button><button class="sm" id="logout">Trennen</button></div>
-  <label class="f">Abspielen auf<select id="devSel"><option value="">Automatisch (dieses Handy)</option></select></label>
+  <label class="f">Abspielen auf<select id="devSel"><option value="">Automatisch (dieses Gerät)</option></select></label>
   <button class="sm" id="devBtn">Geräte suchen</button>
   <div id="shareBox" hidden style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center">
    <b>Weiteres Handy einrichten</b>
@@ -262,7 +262,7 @@ async function login(){if(!/^[0-9a-f]{32}$/i.test(cfg.cid)){alertSet('Bitte zuer
  LS.set('pkce',{v,state});
  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:cfg.cid,response_type:'code',redirect_uri:REDIR,code_challenge_method:'S256',code_challenge:ch,state,scope:'user-modify-playback-state user-read-playback-state'})}
 async function tokenReq(body){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:cfg.cid,...body})});
- const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.error||'Anmeldung fehlgeschlagen');
+ const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error_description||j.error||'Anmeldung fehlgeschlagen');e.code=j.error;throw e}
  const old=LS.get('tok',{});LS.set('tok',{at:j.access_token,rt:j.refresh_token||old.rt,exp:Date.now()+(j.expires_in||3600)*1000});}
 async function finishLogin(){const q=new URLSearchParams(location.search);if(!q.has('code')&&!q.has('error'))return;
  const p=LS.get('pkce',{});const pend=sessionStorage.getItem('khp.pend')||'';history.replaceState(null,'',REDIR+pend);sessionStorage.removeItem('khp.pend');
@@ -270,15 +270,24 @@ async function finishLogin(){const q=new URLSearchParams(location.search);if(!q.
  if(q.get('state')!==p.state){msg('Anmeldung ungültig – bitte erneut verbinden.');return}
  try{await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:REDIR,code_verifier:p.v});msg('Mit Spotify verbunden. Karte scannen!')}catch(e){msg('Anmeldung fehlgeschlagen: '+e.message)}}
 async function token(){const t=LS.get('tok',null);if(!t||!t.rt)throw new Error('Noch nicht mit Spotify verbunden – tippe auf „Einstellungen“.');
- if(Date.now()>t.exp-60000){try{await tokenReq({grant_type:'refresh_token',refresh_token:t.rt})}catch(e){LS.set('tok',null);throw new Error('Spotify-Verbindung abgelaufen – bitte neu verbinden.')}}return LS.get('tok').at}
+ if(Date.now()>t.exp-60000){try{await tokenReq({grant_type:'refresh_token',refresh_token:t.rt})}catch(e){
+  // Nur verwerfen, wenn Spotify den Zugang wirklich ablehnt – nicht bei Funkloch oder Serverfehler
+  if(e.code==='invalid_grant'||e.code==='invalid_client'){LS.set('tok',null);throw new Error('Spotify-Verbindung abgelaufen – bitte neu verbinden.')}
+  throw new Error('Spotify gerade nicht erreichbar – prüfe das Internet und versuche es erneut.')}}return LS.get('tok').at}
 async function api(method,path,body,retry){const r=await fetch('https://api.spotify.com/v1'+path,{method,headers:{Authorization:'Bearer '+await token(),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
  if(r.status===401&&!retry){const t=LS.get('tok',{});t.exp=0;LS.set('tok',t);return api(method,path,body,true)}
  if(r.status===204||r.status===202)return null;const j=await r.json().catch(()=>null);
  if(!r.ok){const m=j?.error?.message||('Fehler '+r.status);const e=new Error(r.status===404&&/device/i.test(m)?'Spotify-App nicht erreichbar. Öffne kurz Spotify, tippe einen Song an und pausiere ihn – dann hier erneut versuchen.':r.status===403?'Spotify hat abgelehnt ('+m+'). Ist dein Konto im Dashboard unter „User Management“ eingetragen und Premium aktiv?':m);e.status=r.status;throw e}
  return j}
-async function device(){const d=(await api('GET','/me/player/devices'))?.devices||[];
- const x=d.find(v=>v.id===cfg.dev)||d.find(v=>v.is_active)||d.find(v=>v.type==='Smartphone')||d[0];
- if(!x)throw new Error('Keine Spotify-App gefunden. Öffne kurz Spotify, tippe einen Song an und pausiere ihn – dann hier erneut versuchen.');return x.id}
+const ownTypes=()=>/iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)?['tablet','smartphone']:/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)?['smartphone','tablet']:['computer'];
+async function devices(){return((await api('GET','/me/player/devices'))?.devices||[]).filter(v=>v.id&&!v.is_restricted)}
+async function device(){const d=await devices();
+ // Fest gewähltes Gerät: nur dieses, nie heimlich ein anderes
+ if(cfg.dev){const x=d.find(v=>v.id===cfg.dev)||(cfg.devName&&d.find(v=>v.name===cfg.devName));if(x)return x.id;
+  throw new Error((cfg.devName?'„'+cfg.devName+'“':'Das gewählte Gerät')+' ist nicht erreichbar. Öffne dort kurz Spotify oder wähle in den Einstellungen ein anderes Gerät.')}
+ // Automatisch: nur Geräte derselben Art wie dieses hier, das aktive zuerst
+ for(const t of ownTypes()){const m=d.filter(v=>String(v.type).toLowerCase()===t);if(m.length)return(m.find(v=>v.is_active)||m[0]).id}
+ throw new Error('Spotify auf diesem Gerät nicht gefunden. Öffne kurz Spotify, tippe einen Song an und pausiere ihn – dann hier erneut versuchen.')}
 
 /* ---------- Song finden ---------- */
 async function trackOf(c){if(c.info)return c.info;let id=c.id,t=null;
@@ -313,9 +322,9 @@ async function start(fresh){if(!cur)return;cur.started=true;keepAwake();$('#play
  try{if(cfg.via==='app')await playApp();else{if(!ctrl||fresh===undefined)await prepWeb();playWeb()}
   playing=true;left=30;msg(cfg.mode==='full'?'Hör gut zu …':'Hör gut zu … 30 Sekunden');startTimer()}
  catch(e){playing=false;msg(e.message);ui()}$('#play').disabled=false}
-async function doPause(auto){stopTimer();playing=false;ui();try{if(cfg.via==='app'){if(cur?.dev)await api('PUT','/me/player/pause?device_id='+encodeURIComponent(cur.dev))}else ctrl&&ctrl.pause()}catch(e){if(!auto)msg(e.message)}}
+async function doPause(auto){stopTimer();playing=false;if(!auto)msg('Pausiert – tippe auf „Abspielen“, um weiterzuhören.');ui();try{if(cfg.via==='app'){if(cur?.dev)await api('PUT','/me/player/pause?device_id='+encodeURIComponent(cur.dev))}else ctrl&&ctrl.pause()}catch(e){if(!auto)msg(e.message)}}
 async function resume(){if(left<=0&&cfg.mode!=='full')return start(true);keepAwake();
- try{if(cfg.via==='app')await api('PUT','/me/player/play?device_id='+encodeURIComponent(cur.dev||await device()));else ctrl.resume();playing=true;startTimer()}catch(e){msg(e.message)}}
+ try{if(cfg.via==='app')await api('PUT','/me/player/play?device_id='+encodeURIComponent(cur.dev||await device()));else ctrl.resume();playing=true;msg('Hör gut zu …');startTimer()}catch(e){msg(e.message)}}
 async function loadCard(c){await doPause(true);cur=c;$('#sol').hidden=true;left=30;
  if(cfg.via==='app'){ui();await start()}else{msg('Lade Song …');ui();try{await prepWeb();msg('Bereit – tippe auf „Abspielen“.')}catch(e){msg(e.message)}ui()}}
 
@@ -359,7 +368,7 @@ const discAct=()=>{if(!cur){openCam();return}if(playing)doPause();else $('#play'
 
 /* ---------- Einstellungen ---------- */
 function alertSet(t){$('#set').showModal();$('#st').textContent=t}
-function renderSet(){renderShare();$('#viz').checked=!!cfg.viz;$('#viaApp').checked=cfg.via==='app';$('#viaWeb').checked=cfg.via==='web';$('#appBox').hidden=cfg.via!=='app';$('#cid').value=cfg.cid;$('#redir').textContent=REDIR;
+function renderSet(){renderShare();$('#viz').checked=!!cfg.viz;$('#viaApp').checked=cfg.via==='app';$('#viaWeb').checked=cfg.via==='web';$('#appBox').hidden=cfg.via!=='app';$('#cid').value=cfg.cid;$('#redir').textContent=REDIR;fillDev();
  const t=LS.get('tok',null);$('#st').textContent=cfg.via!=='app'?'Browser-Modus aktiv.':t?.rt?'Verbunden mit Spotify ✓':'Noch nicht verbunden.'}
 $('#gear').onclick=$('#setupBtn').onclick=()=>{renderSet();$('#set').showModal()};$('#set').addEventListener('close',ui);$('#setX').onclick=()=>$('#set').close();
 document.querySelectorAll('input[name=via]').forEach(r=>r.onchange=()=>{cfg.via=r.value;saveCfg();if(cur)cur.info=null;renderSet()});
@@ -371,8 +380,15 @@ $('#viz').onchange=async e=>{cfg.viz=e.target.checked;saveCfg();if(!cfg.viz){mic
 $('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText(REDIR);$('#cpy').textContent='Kopiert'}catch(e){}};
 $('#login').onclick=()=>{cfg.cid=$('#cid').value.trim();saveCfg();login()};
 $('#logout').onclick=()=>{LS.set('tok',null);renderSet()};
-$('#devBtn').onclick=async()=>{const s=$('#devSel');try{const d=(await api('GET','/me/player/devices'))?.devices||[];s.innerHTML='<option value="">Automatisch (dieses Handy)</option>'+d.map(x=>`<option value="${x.id.replace(/[^A-Za-z0-9]/g,'')}">${x.name.replace(/[<>&"]/g,'')} (${x.type.replace(/[<>&"]/g,'')})</option>`).join('');s.value=cfg.dev;$('#st').textContent=d.length?d.length+' Gerät(e) gefunden.':'Kein Gerät gefunden – Spotify-App kurz öffnen.'}catch(e){$('#st').textContent=e.message}};
-$('#devSel').onchange=e=>{cfg.dev=e.target.value;saveCfg()};
+function fillDev(list){const s=$('#devSel');s.replaceChildren(new Option('Automatisch (dieses Gerät)',''));
+ const add=(id,name,note)=>{const o=new Option(name+(note?' ('+note+')':''),id);o.dataset.name=name;s.add(o)};
+ (list||[]).forEach(x=>add(x.id,x.name||'Unbenannt',x.type));
+ if(cfg.dev&&!(list||[]).some(x=>x.id===cfg.dev))add(cfg.dev,cfg.devName||'Gespeichertes Gerät',list?'nicht erreichbar':'');
+ s.value=cfg.dev}
+$('#devBtn').onclick=async()=>{try{const d=await devices();
+  const same=cfg.dev&&!d.some(x=>x.id===cfg.dev)&&cfg.devName&&d.find(x=>x.name===cfg.devName);if(same){cfg.dev=same.id;saveCfg()}
+  fillDev(d);$('#st').textContent=d.length?d.length+' Gerät(e) gefunden.':'Kein Gerät gefunden – Spotify-App kurz öffnen.'}catch(e){$('#st').textContent=e.message}};
+$('#devSel').onchange=e=>{cfg.dev=e.target.value;cfg.devName=e.target.selectedOptions[0]?.dataset.name||'';saveCfg()};
 
 /* ---------- Visualizer per Mikrofon ---------- */
 let mic=null,micBusy=false;
