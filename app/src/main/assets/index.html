@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07060d">
+<title>EF Hitster Amazon</title>
+<style>
+@font-face{font-family:"Bebas Neue";src:url(bebas.woff2)}@font-face{font-family:Outfit;font-weight:100 900;src:url(outfit.woff2)}
+
+:root{--bg:#07060d;--ink:#f7f2ff;--mut:#b6abd6;--pan:#15101f;--line:#3a2d5c;--mag:#ff2e88;--cy:#19d3ff;--ye:#ffd21f;--pu:#a24cff;--hand:"Outfit",system-ui,sans-serif;--disp:"Bebas Neue","Oswald",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;overflow-x:clip;overscroll-behavior-y:none;overflow-anchor:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.45 var(--hand);position:relative;
+ background:radial-gradient(60% 40% at 0% 55%,#ff2e8833,transparent 70%),radial-gradient(60% 40% at 100% 50%,#19d3ff30,transparent 70%),radial-gradient(80% 30% at 50% 100%,#a24cff2a,transparent 70%),var(--bg)}
+.wrap{max-width:480px;margin:0 auto;padding:env(safe-area-inset-top) 18px calc(env(safe-area-inset-bottom) + 70px);position:relative;z-index:1}
+button{font:500 18px/1.1 var(--hand);letter-spacing:.02em;min-height:58px;padding:0 22px;border-radius:999px;border:2.5px solid var(--cy);background:#0a0814cc;color:var(--ink);cursor:pointer;display:inline-flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 0 18px #19d3ff44,inset 0 0 12px #19d3ff22}
+button svg{flex:none}
+button.pri{background:linear-gradient(180deg,#ff4d9d,#e8106f);border-color:#ff7bb6;color:#fff;box-shadow:0 0 26px #ff2e8899,inset 0 1px 0 #ffffff55}
+button.pu{border-color:var(--pu);box-shadow:0 0 18px #a24cff55,inset 0 0 12px #a24cff22}
+button.sm{min-height:42px;font-size:17px;padding:0 16px}
+button:disabled{opacity:.45}button[hidden]{display:none}
+:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+header{position:relative;padding:18px 0 6px}
+#gear{position:absolute;right:0;top:16px;min-height:46px;font-size:17px;padding:0 14px;border-color:var(--pu);box-shadow:0 0 14px #a24cff66}
+main{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;padding-top:16px}
+.setup{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:22px;border:2px solid transparent;
+ background:linear-gradient(#0c0916f2,#0c0916f2) padding-box,linear-gradient(90deg,var(--mag),var(--pu),var(--cy)) border-box;box-shadow:0 0 24px #ff2e8833}
+.setup[hidden]{display:none}
+.setup .dot{width:58px;height:58px}
+.setup b{font:500 17px/1.25 var(--hand)}.setup span{color:var(--mut);font:300 15px/1.35 var(--hand)}
+.setup button{margin-top:8px;border-color:var(--mag);box-shadow:0 0 14px #ff2e8866;min-height:42px;font-size:17px}
+.stage{position:relative;width:100%;display:grid;place-items:center;padding:8px 0}
+.eq{position:absolute;top:8%;bottom:18%;display:flex;gap:7px;align-items:flex-end;z-index:-1}
+.eq.l{left:-8px}.eq.r{right:-8px;flex-direction:row-reverse}.stage{overflow:visible;contain:layout}
+.eq i{width:20px;background:repeating-linear-gradient(to top,var(--c) 0 9px,transparent 9px 13px);opacity:.85;filter:drop-shadow(0 0 6px var(--c));transform-origin:bottom}
+.eq.l i{--c:var(--mag)}.eq.r i{--c:var(--cy)}
+body.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.disc{width:min(80vw,340px,46svh);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;cursor:pointer;
+ background:repeating-radial-gradient(circle,#0b0910 0 2px,#17141f 2px 4px);box-shadow:-24px 0 60px #ff2e8877,24px 0 60px #19d3ff77,0 0 0 3px #ffffff14}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#ff2e88aa,transparent 22%,#ffffff22 30%,transparent 40%,#19d3ffaa 55%,transparent 75%,#ffffff1a 85%,#ff2e88aa);mix-blend-mode:screen;opacity:.8}
+.disc::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid transparent;border-top-color:var(--cy);border-left-color:var(--mag);opacity:0}
+.disc.on::after{opacity:1;animation:spin 2.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hub{position:relative;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0a0810 0 60%,#120e1b 61%);display:grid;place-items:center;box-shadow:0 0 0 6px #0b0910}
+.hub::before{content:"";position:absolute;inset:12%;border-radius:50%;border:5px solid var(--mag);box-shadow:0 0 18px var(--mag),inset 0 0 14px #ff2e8866}
+.hub svg{width:34%;filter:drop-shadow(0 0 8px var(--mag))}
+#cnt{position:absolute;font:400 clamp(44px,14vw,66px)/1 var(--disp);letter-spacing:2px;color:#fff;text-shadow:0 0 14px var(--mag)}
+.disc.on .hub svg{opacity:0}
+#msg{position:relative;margin:-34px 0 0;padding:12px 26px;min-height:calc(2.4em + 24px);display:flex;align-items:center;justify-content:center;font:300 clamp(18px,5.2vw,23px)/1.25 var(--hand);letter-spacing:.03em;color:#fff;max-width:100%;transform:rotate(-4deg);
+ background:linear-gradient(100deg,transparent 0,#000 6% 94%,transparent 100%);text-shadow:0 2px 0 #000}
+#msg::after{content:"";position:absolute;left:8%;right:6%;bottom:2px;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--mag),var(--pu),var(--cy));transform:skewX(-30deg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
+.btns .pri,.btns #play,.btns #pause{flex:1 1 150px}
+.seg{display:flex;width:100%;border-radius:999px;padding:4px;border:2px solid transparent;background:linear-gradient(#0a0814,#0a0814) padding-box,linear-gradient(90deg,var(--cy),var(--pu),var(--mag)) border-box}
+.seg label{flex:1;position:relative}.seg input{position:absolute;opacity:0}
+.seg span{display:flex;gap:6px;align-items:center;justify-content:center;padding:10px 6px;border-radius:999px;font:400 clamp(13px,3.6vw,15px)/1.1 var(--hand);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.seg input:checked+span{font-weight:500}
+.seg input:checked+span{background:var(--cy);color:#06121a;box-shadow:0 0 16px #19d3ff99}
+.seg input:focus-visible+span{outline:3px solid var(--ye)}
+#sol{font-weight:300;border-radius:18px;padding:12px 20px;border:2px solid var(--pu);box-shadow:0 0 18px #a24cff55;background:#0c0916;font-family:var(--hand)}#sol b{display:block;font:400 30px/1.05 var(--disp);letter-spacing:1px;letter-spacing:.5px}#sol[hidden]{display:none}
+.floor{position:fixed;left:0;right:0;bottom:0;height:90px;display:flex;gap:5px;align-items:flex-end;justify-content:space-between;padding:0 4px;opacity:.55;pointer-events:none;z-index:0;
+ -webkit-mask:linear-gradient(to top,#000 30%,transparent);mask:linear-gradient(to top,#000 30%,transparent)}
+.floor i{flex:1;background:repeating-linear-gradient(to top,var(--c) 0 6px,transparent 6px 9px);transform-origin:bottom}
+body.playing .floor i{animation:eq 1.1s ease-in-out infinite alternate}
+body.mic .eq i,body.mic .floor i{animation:none!important;transition:transform 70ms linear}
+.disc{--p:0;transform:scale(calc(1 + var(--p)*.025))}
+.disc{box-shadow:-24px 0 calc(60px + var(--p)*50px) #ff2e8877,24px 0 calc(60px + var(--p)*50px) #19d3ff77,0 0 0 3px #ffffff14!important}
+#cam{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+#cam[hidden]{display:none}
+.vbox{position:relative;width:min(92vw,460px);aspect-ratio:3/4;max-height:62vh;overflow:hidden;border-radius:18px;background:#16121f}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vbox .fr{position:absolute;left:50%;top:50%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid var(--mag);border-radius:20px;box-shadow:0 0 0 100vmax #0006,0 0 20px var(--mag)}
+#cam p{color:#fff;margin:0;text-align:center;max-width:30em;font:300 18px/1.3 var(--hand)}
+dialog{background:var(--pan);color:var(--ink);border:2px solid var(--pu);border-radius:20px;padding:20px;width:min(560px,94vw);max-height:90vh;box-shadow:0 0 40px #a24cff55}dialog::backdrop{background:#000b}
+dialog{font-family:var(--hand);font-weight:300}dialog b,summary,label.f{font-weight:500}dialog button{font:500 16px/1.1 var(--hand);min-height:46px}
+h2{font:400 34px/1 var(--disp);letter-spacing:1.5px;margin:0 0 10px}
+label.f{display:grid;gap:5px;font-weight:700;font-size:15px;margin:12px 0}
+input[type=text],select{font:16px var(--hand);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:6px 12px;width:100%}
+.radio{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}.radio input{width:22px;height:22px;accent-color:var(--mag);margin-top:2px}
+code{background:var(--bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;font-size:14px}
+details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1.2em}li{margin:6px 0;font-size:15px}
+.mut{color:var(--mut)}#st{font-size:14px}#appBox[hidden]{display:none}
+#emb{position:fixed;left:0;bottom:0;width:320px;height:80px;opacity:0;pointer-events:none;z-index:-1}
+@media (display-mode:standalone){.wrap,.floor{animation:fadein .35s ease-out both}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* SPECIAL HITSTER — Neon Studio */
+[hidden]{display:none!important}
+:root{--bg:#090b15;--pan:#141726;--ink:#f7f8ff;--mut:#a6abc2;--line:#30354c}
+body{background:radial-gradient(ellipse at 12% 35%,#ff2e8817,transparent 48%),radial-gradient(ellipse at 100% 48%,#19d3ff14,transparent 48%),linear-gradient(160deg,#111020,#090b15 65%)}
+.wrap{padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 52px)}
+header{padding:8px 0 0}
+#gear{top:0;right:0;width:42px;height:42px;min-height:42px;padding:0;border:1px solid #ffffff25;background:#ffffff09;box-shadow:none;border-radius:12px}
+main{gap:14px;padding-top:18px}
+button{border-radius:14px;border:1px solid #19d3ff70;min-height:52px;font:600 16px/1.15 var(--hand);background:#121828;box-shadow:none;padding:0 16px}
+button.pri{background:linear-gradient(110deg,#ff398d,#dc237f);border:1px solid #ff85ba;color:#fff;box-shadow:0 6px 24px #ff2e8838}
+button.pu{background:#211735;border-color:#a24cff88;box-shadow:none}
+button:active:not(:disabled){filter:brightness(1.2)}
+.stage{padding:10px 0;isolation:isolate}
+.disc{width:min(77vw,320px,43svh);background:repeating-radial-gradient(circle,#11121a 0 1px,#252631 1px 2px,#0b0c13 2px 4px);box-shadow:0 0 0 1px #ffffff35,0 0 0 5px #0b0d17,-12px 0 calc(32px + var(--p)*32px) #ff2e8844,12px 0 calc(32px + var(--p)*32px) #19d3ff44!important}
+.disc::before{background:conic-gradient(from 25deg,transparent 0%,#b8c5ff30 9%,transparent 19%,#ff2e8866 32%,transparent 43%,#19d3ff66 70%,transparent 82%,#ffffff22 91%,transparent);opacity:.85}
+.disc::after{inset:-6px;border-width:2px;border-right-color:#a24cff55}
+.hub{width:37%;background:radial-gradient(circle,#171727,#0c0e18);box-shadow:0 0 0 2px #ffffff20,0 0 0 7px #080a12}
+.hub::before{inset:9%;border:2px solid #ff2e88;box-shadow:0 0 14px #ff2e8855}
+#cnt{font-variant-numeric:tabular-nums;letter-spacing:1px}
+.eq{gap:4px;opacity:.65}.eq.l{left:0}.eq.r{right:0}.eq i{width:9px;filter:none;background:repeating-linear-gradient(to top,var(--c) 0 5px,transparent 5px 8px)}
+#msg{margin:0;padding:0 6px;width:100%;height:3em;min-height:3em;transform:none;background:none;text-shadow:none;font:400 clamp(15px,4.4vw,19px)/1.4 var(--hand);color:var(--mut);letter-spacing:0}
+#msg::after{display:none}
+#msg{height:auto;overflow-wrap:anywhere}
+#msg{width:fit-content;max-width:98%;min-height:0;margin: .65em 0;padding:0 4px 8px;transform:rotate(-2.6deg);font:italic 800 clamp(14px,4.35vw,20px)/1.2 var(--hand);letter-spacing:-.025em;color:#fff;text-align:center;text-wrap:balance}
+#msg:not(:empty)::after{display:block;transform:none;border-radius:0;content:"";position:absolute;left:1%;width:99%;bottom:0;height:5px;background:linear-gradient(98deg,#ff006e,#cf00ff 42%,#008fff 74%,#00ffeb);clip-path:polygon(0 60%,19% 10%,87% 0,100% 26%,84% 47%,94% 78%,35% 64%,2% 100%)}
+
+.btns{gap:8px}.btns .pri,.btns #play,.btns #pause{flex:1 1 125px}
+.seg{border-radius:15px;border:2px solid transparent;background:linear-gradient(#121425,#0a0c19) padding-box,linear-gradient(90deg,#ff298c,#a24cff 48%,#00f2dd) border-box;padding:4px;gap:3px;box-shadow:0 2px 0 #090717}
+.seg span svg{color:#43efdc}
+.seg input:checked+span svg{color:inherit}
+.seg input:focus-visible+span{outline:2px solid #fff;outline-offset:1px}
+.seg span{border-radius:9px;flex-direction:column;gap:5px;white-space:normal;text-align:center;min-height:48px;padding:6px 2px;font:500 clamp(11px,3.3vw,14px)/1.15 var(--hand)}
+.seg input:checked+span{background:linear-gradient(110deg,#00d9d3,#55ffe6);color:#041b23;box-shadow:inset 0 -2px #008b90;font-weight:750}
+#again,#reveal{width:100%}#sol{width:100%;border-radius:14px;box-shadow:none}
+.setup{grid-template-columns:38px 1fr;padding:12px;gap:10px;border-radius:14px}.setup .dot{width:38px;height:38px}.setup>svg:last-child{display:none}
+.floor{height:58px;opacity:.28;gap:4px}
+@media(max-height:700px){main{gap:10px;padding-top:10px}.stage{padding:6px 0}.disc{width:min(72vw,290px,38svh)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+ 
+.logo{margin:0;padding:0 0 7px;line-height:1}
+.logo .sp{display:inline-block;margin-left:4%;transform:rotate(-4deg);font:800 15px/1 system-ui,sans-serif;letter-spacing:.39em;text-transform:uppercase;vertical-align:middle}
+.logo .sp b{display:inline-block;margin-left:-.22em;padding:.16em .31em .16em .38em;letter-spacing:.045em;font:italic 950 1.24em/1 system-ui,sans-serif;color:#211403;background:linear-gradient(112deg,#efa111,#ffe683 44%,#ffb70c);clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)}
+.logo .cr{vertical-align:middle;width:54px;margin-left:6px;transform:rotate(10deg) translateY(-4px)}
+.logo .hiw{display:block;margin:7px 1% 10px;transform:rotate(-4deg) skewX(-5deg)}
+.logo .hi{display:block;width:100%}
+.logo .br{display:block;transform:rotate(-4deg);margin:0 1%;height:3px;background:linear-gradient(90deg,#ff0060 32%,transparent 32% 34%,#ca00ff 34% 64%,transparent 64% 66%,#00eaff 66% 91%,transparent 91% 93%,#ffbf15 93%)}
+
+.eq{gap:4px;opacity:.95;top:5%;bottom:12%}
+.eq i{width:clamp(7px,2.7vw,13px);background:repeating-linear-gradient(to top,var(--c) 0 7px,transparent 7px 10px);filter:drop-shadow(0 0 5px var(--c))}
+.floor{height:82px;opacity:.72;gap:4px;mask:linear-gradient(to top,#000 45%,transparent);-webkit-mask:linear-gradient(to top,#000 45%,transparent)}
+.floor i{--c:#a24cff;filter:drop-shadow(0 0 4px var(--c))}
+.floor i:nth-child(3n){--c:#ff2e88}.floor i:nth-child(3n + 1){--c:#19d3ff}
+body.mic .eq i,body.mic .floor i{animation:none!important;transition:transform 70ms linear}
+@media(max-height:700px){.floor{height:62px}}
+
+@media(max-width:350px){.logo .sp{font-size:13px}.logo .cr{width:44px;margin-left:1px}}
+#log{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:180px;min-height:60px;overflow-y:auto;margin:10px 0}
+dialog h3{font:600 18px/1.2 var(--hand);margin:22px 0 6px}dialog p{margin:6px 0 10px;font-size:15px}
+.setup{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1 class="logo" aria-label="Special EF Hitster"><span class="sp">Special <b>EF</b></span><svg class="cr" viewBox="0 0 80 58" aria-hidden="true">
+<defs><linearGradient id="crownNeon" x2="1" y2=".24"><stop stop-color="#b36706"/><stop offset=".23" stop-color="#ffe477"/><stop offset=".4" stop-color="#e89707"/><stop offset=".6" stop-color="#ffdb4a"/><stop offset=".83" stop-color="#ffbd13"/><stop offset="1" stop-color="#995304"/></linearGradient></defs>
+<path fill="#814000" d="M5 15 23 27 40 6 57 27 75 15 66 48H14Z"/>
+<path fill="url(#crownNeon)" stroke="#ffce46" d="M5 14 23 25 40 5 57 25 75 14 66 42H14Z"/>
+<path fill="#ba6200" d="M5 14 23 25 17 38ZM75 14 57 25 63 38ZM40 5 55 38 40 34Z"/>
+<path fill="#ffeb88" d="M23 25 40 5 26 38ZM57 25 75 14 62 32Z"/>
+<path fill="#673404" stroke="#ffe073" stroke-width="1.5" d="M40 17 49 29 40 39 31 29Z"/>
+<path fill="#ffc31e" d="M40 20 46 29 40 35 34 29Z"/><path fill="#fff1a0" d="M40 20V29H34Z"/>
+<rect x="13" y="42" width="54" height="12" rx="3" fill="#864300"/>
+<rect x="13" y="41" width="54" height="10" rx="2" fill="url(#crownNeon)" stroke="#ffd04a"/>
+<path stroke="#924c00" stroke-width="2" d="M17 46H63"/>
+<g fill="url(#crownNeon)" stroke="#ffda59"><circle cx="5" cy="13" r="3.5"/><circle cx="75" cy="13" r="3.5"/><circle cx="40" cy="6" r="4.5"/></g>
+<path fill="#ffed92" d="M40 42 45 46 40 50 35 46Z"/></svg><span class="hiw"><svg class="hi" viewBox="0 0 402 89" aria-hidden="true"><defs><linearGradient id="shFace" x2="1" y2=".12"><stop stop-color="#ff004c"/><stop offset=".27" stop-color="#ff008d"/><stop offset=".47" stop-color="#e000ff"/><stop offset=".60" stop-color="#902aff"/><stop offset=".78" stop-color="#008fff"/><stop offset="1" stop-color="#00fffa"/></linearGradient><path id="shType" fill-rule="evenodd" d="M0 0H19V32H38V0H57V84H38V50H19V84H0Z M64 0H83V84H64Z M90 0H146V18H128V84H108V18H90Z M165 0H209V18H172V32H197L209 44V72L197 84H153V66H190V50H165L153 38V12Z M216 0H272V18H254V84H234V18H216Z M279 0H330V18H298V33H326V50H298V66H330V84H279Z M337 0H383L395 12V43L384 54L398 84H376L364 55H356V84H337Z M356 18V38H376V18Z"/></defs><use href="#shType" x="3.0" y="4" fill="#220930"/><use href="#shType" x="2.25" y="3" fill="#370c49"/><use href="#shType" x="1.5" y="2" fill="#54125e"/><use href="#shType" x="0.75" y="1" fill="#751173"/><use href="#shType" x="0.0" y="0" fill="url(#shFace)"/></svg></span><span class="br"></span></h1>
+ <button id="gear" aria-label="Einstellungen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="m10 2-.7 3-2 .9-2.7-1.6-2 3.5L5 10v4l-2.4 2.2 2 3.5 2.7-1.6 2 .9.7 3h4l.7-3 2-.9 2.7 1.6 2-3.5L19 14v-4l2.4-2.2-2-3.5-2.7 1.6-2-.9L14 2z" stroke-linejoin="round"/></svg></button>
+</header>
+<main>
+ <div class="setup" id="setup" hidden>
+  <div><b id="suT"></b><br><span id="suD"></span><br><button id="setupBtn"></button>
+  <div id="suHelp" hidden style="margin-top:10px"><span>Lässt sich der Schalter nicht umlegen? Öffne die App-Info, tippe oben rechts auf ⋮ und dann auf „Eingeschränkte Einstellungen zulassen“.</span><br><button id="suInf">App-Info öffnen</button></div></div>
+ </div>
+ <div class="stage">
+  <div class="eq l" aria-hidden="true"></div><div class="eq r" aria-hidden="true"></div>
+  <div class="disc" id="disc" role="button" tabindex="0" aria-label="Abspielen oder pausieren"><div class="hub"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e88" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12.5-7.5z"/></svg><span id="cnt"></span></div></div>
+ </div>
+ <p id="msg">Karte ziehen, scannen, zuhören!</p>
+ <div class="btns">
+  <button class="pri" id="scan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5M3 12h18"/></svg><span id="scanT">Karte scannen</span></button>
+  <button id="play" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Abspielen</button>
+  <button id="pause" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Pause</button>
+ </div>
+ <button id="again" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ye)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Andere Stelle</button>
+ <div class="seg" role="radiogroup" aria-label="Wiedergabe-Länge">
+  <label><input type="radio" name="mode" value="rand"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 s zufällig</span></label>
+  <label><input type="radio" name="mode" value="start"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5"/></svg>30 s ab Anfang</span></label>
+  <label><input type="radio" name="mode" value="full"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg>Ganzer Song</span></label>
+ </div>
+ <button class="pu" id="reveal" hidden><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#d9ccff"/><path d="M12 17V8M7.5 12 12 7.5l4.5 4.5" stroke="#2b1a4d" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Auflösen</button>
+ <div id="sol" hidden></div>
+</main>
+</div>
+<div class="floor" aria-hidden="true"></div>
+
+<div id="cam" hidden><div class="vbox"><video id="vid" playsinline muted autoplay></video><div class="fr"></div></div><p id="camMsg">QR-Code der Karte in den Rahmen halten</p>
+ <div class="btns"><button class="sm" id="camSw">Kamera wechseln</button><button class="sm" id="camX">Abbrechen</button></div></div>
+
+<dialog id="set">
+ <h2>Einstellungen</h2>
+ <p class="mut" id="st"></p>
+ <div class="btns" style="justify-content:flex-start"><button class="sm" id="accB">Steuerung erlauben</button><button class="sm" id="infB">App-Info</button></div>
+ <h3>Originale Hitster-Karten</h3>
+ <p class="mut">Die Songlisten stammen aus einem freien Fanprojekt (songseeker auf GitHub) und werden von dort geladen.</p>
+ <p id="lsI"></p><button class="sm" id="lsB">Deutsche Listen vorab laden</button>
+ <h3>Eigene Karten</h3>
+ <p class="mut">Lade die Set-Datei aus der Kinder-Hitster-App („Set als Datei sichern“).</p>
+ <p id="ownI"></p><button class="sm" id="ownB">Set-Datei laden</button><input type="file" id="ownF" hidden>
+ <h3>Amazon Music testen</h3>
+ <label class="f">Titel<input type="text" id="tT" value="99 Luftballons"></label><label class="f">Interpret<input type="text" id="tA" value="Nena"></label>
+ <div class="btns" style="justify-content:flex-start"><button class="sm" id="tPlay">Start</button><button class="sm" id="tSeek">Auf 1:00</button><button class="sm" id="tPause">Pause</button><button class="sm" id="tRes">Weiter</button></div>
+ <div id="log"></div>
+ <div class="btns" style="justify-content:space-between"><button class="sm" id="logC">Protokoll kopieren</button><button class="sm" id="setX">Fertig</button></div>
+</dialog>
+
+<script src="jsQR.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),N=window.Native;
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('efa.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('efa.'+k,JSON.stringify(v));return true}catch(e){return false}}};
+const cfg=Object.assign({mode:'rand'},LS.get('cfg',{})),saveCfg=()=>LS.set('cfg',cfg);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const native=()=>{try{return JSON.parse(N.state())}catch(e){return{}}};
+let cur=null,playing=false,left=30,timer=0,watch=0,run=0;
+
+/* ---------- Protokoll (nur in den Einstellungen sichtbar) ---------- */
+const LOG=[];
+function log(t){LOG.push(new Date().toLocaleTimeString('de')+' '+t);if(LOG.length>150)LOG.shift();const e=$('#log');if(e){e.textContent=LOG.join('\n');e.scrollTop=e.scrollHeight}}
+const short=s=>`Status ${s.state??'–'}, ${Math.round((s.pos||0)/1000)}/${Math.round((s.dur||0)/1000)} s, „${s.title||'–'}“ von „${s.artist||'–'}“${s.error?', Fehler: '+s.error:''}`;
+
+/* ---------- Karten erkennen ---------- */
+const KX='kinderhitster';
+function dec(p){p=p.replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';const b=atob(p);let r='';for(let i=0;i<b.length;i++)r+=String.fromCharCode(b.charCodeAt(i)^KX.charCodeAt(i%KX.length));const s=decodeURIComponent(escape(r));
+ if(s[0]==='i')return{id:s.slice(1)};const[t,a]=s.slice(1).split('\u0001');return{t,a}}
+function parse(txt){txt=String(txt||'').trim();let m;
+ if(m=/hitstergame\.com\/([a-z]{2}(?:-[a-z]{2})?)\/(?:([a-z]{4}\d{4})\/)?(\d{1,6})(?:[/?#]|$)/i.exec(txt))return{list:'hitster-'+m[1].toLowerCase()+(m[2]?'-'+m[2].toLowerCase():''),n:+m[3]};
+ if(m=/hitsternordics\.com\/(?:.*\/)?(\d{1,6})(?:[/?#]|$)/i.exec(txt))return{list:'hitster-nordics',n:+m[1]};
+ try{if(m=/[#&?]k=([A-Za-z0-9_-]+)/.exec(txt)||/^KH1\.([A-Za-z0-9_-]+)$/.exec(txt))return dec(m[1])}catch(e){return null}
+ m=/open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]{22})/.exec(txt)||/spotify:track:([A-Za-z0-9]{22})/.exec(txt);return m?{id:m[1]}:null}
+
+/* ---------- Songlisten ---------- */
+const SRC='https://raw.githubusercontent.com/andygruber/songseeker-hitster-playlists/main/';
+const DE=['hitster-de',...['0007','0012','0015','0019','0025','0026','0039','0040','0042'].map(x=>'hitster-de-aaaa'+x)];
+function parseCSV(txt){txt=txt.replace(/^\ufeff/,'');const h=txt.split(/\r?\n/)[0]||'',d=h.split(';').length>h.split(',').length?';':',',rows=[];let row=[],f='',q=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x))rows.push(row);row=[]}else f+=c}
+ row.push(f);if(row.some(x=>x))rows.push(row);return rows}
+function toList(txt){const R=parseCSV(txt),h=(R[0]||[]).map(x=>x.trim().toLowerCase()),ix=(...n)=>n.map(x=>h.indexOf(x)).find(i=>i>=0)??-1,c=ix('card#','card','index','nr'),t=ix('title','titel'),a=ix('artist','interpret'),y=ix('year','jahr');
+ if(c<0||t<0||a<0)throw new Error('In der Liste fehlen Kartennummer, Titel oder Interpret.');const o={};for(const r of R.slice(1)){const n=parseInt(r[c]);if(n>=0&&(r[t]||'').trim())o[n]=[r[t].trim(),(r[a]||'').trim(),y>=0?parseInt(r[y])||0:0]}return o}
+const lists=()=>LS.get('lists',{});
+async function loadList(name){const r=await fetch(SRC+name+'.csv',{cache:'no-cache'});if(r.status===404){const e=new Error('Für diese Hitster-Ausgabe gibt es noch keine Songliste ('+name+').');e.missing=true;throw e}if(!r.ok)throw new Error('Songliste nicht erreichbar (Fehler '+r.status+').');
+ const l=toList(await r.text());const n=Object.keys(l).length;if(!n)throw new Error('Songliste ist leer: '+name);
+ if(!LS.set('list.'+name,l))throw new Error('Speicher voll – Songliste passt nicht mehr auf das Gerät.');LS.set('lists',{...lists(),[name]:n});log(`Liste ${name}: ${n} Songs`);return l}
+async function resolve(c){if(c.t)return c;
+ if(c.id){const s=LS.get('set',{})[c.id];if(!s)throw new Error('Eigene Karte erkannt, aber der Song fehlt. Bitte in den Einstellungen deine Set-Datei laden.');[c.t,c.a,c.y]=s;return c}
+ let l=LS.get('list.'+c.list,null);
+ if(!l){msg('Lade Songliste …');try{l=await loadList(c.list)}catch(e){throw e instanceof TypeError?new Error('Songliste noch nicht geladen und kein Internet.'):e}}
+ const s=l[c.n];if(!s)throw new Error(`Karte ${c.n} steht nicht in der Songliste (${c.list}).`);[c.t,c.a,c.y]=s;return c}
+
+/* ---------- Abgleich: spielt wirklich der richtige Song? ---------- */
+const base=t=>String(t||'').replace(/\s+-\s+.*(remaster|radio edit|single version|version|mono|stereo|remix|edit).*$/i,'').replace(/\s*[([][^)\]]*[)\]]/g,' ').trim()||String(t||'');
+const norm=t=>String(t||'').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/['’`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const firstArtist=a=>String(a||'').split(/\s*(?:,|;|\/|\bfeat\.?|\bft\.?|\bfeaturing\b)\s*/i)[0].trim();
+function same(c,s){const a=norm(base(c.t)),b=norm(base(s.title));if(!b)return false;const A=a.split(' '),B=new Set(b.split(' ')),hit=A.filter(w=>B.has(w)).length/A.length;
+ const t=a===b||(hit>=.75&&B.size<=A.length+3)||(a.length>5&&b.startsWith(a))||(b.length>5&&a.startsWith(b));if(!t)return false;
+ const x=norm(firstArtist(c.a)).split(' ').filter(w=>w.length>2&&!['the','and','die','der','das'].includes(w)),y=norm(s.artist);return!x.length||!y||x.some(w=>y.split(' ').includes(w))}
+
+/* ---------- Anzeige ---------- */
+const msg=t=>$('#msg').textContent=t;
+function ui(){const has=!!cur;$('#play').hidden=!has||playing;$('#pause').hidden=!playing;$('#again').hidden=!has||cfg.mode==='start';$('#reveal').hidden=!has;$('#disc').classList.toggle('on',playing);
+ $('#cnt').textContent=playing&&cfg.mode!=='full'?Math.ceil(left):'';$('#scanT').textContent=has?'Nächste Karte':'Karte scannen';document.body.classList.toggle('playing',playing);N?.keepOn(playing)}
+function setup(){const s=native();let t='',d='',b='',act=null;
+ if(!N){t='Nur als Android-App nutzbar.';d='Im Browser lässt sich Amazon Music nicht steuern.'}
+ else if(!s.installed){t='Amazon Music fehlt.';d='Bitte zuerst die Amazon-Music-App installieren und anmelden.'}
+ else if(!s.access){t='Schritt 1: Steuerung erlauben';d='Android braucht dafür den „Benachrichtigungszugriff“. Die App liest keine Benachrichtigungen.';b='Erlaubnis öffnen';act=()=>N.openAccess()}
+ else if(!s.session){t='Amazon Music aufwecken';d='Öffnet Amazon Music kurz. Kommt diese App nicht von selbst zurück, wechsle einfach zurück.';b='Amazon Music starten';act=()=>{log('Amazon Music wird geöffnet');N.wake()}}
+ $('#setup').hidden=!t;$('#suT').textContent=t;$('#suD').textContent=d;$('#setupBtn').hidden=!b;$('#setupBtn').textContent=b;$('#setupBtn').onclick=act;$('#suHelp').hidden=!(N&&s.installed&&!s.access);return !t}
+
+/* ---------- Wiedergabe ---------- */
+function stopTimer(){clearInterval(timer);clearInterval(watch);timer=watch=0}
+function startTimer(){stopTimer();const me=run,c=cur;
+ if(cfg.mode!=='full'){const t0=Date.now(),l0=left;timer=setInterval(()=>{left=Math.max(0,l0-(Date.now()-t0)/1000);if(left<=0){halt();msg('Zeit ist um! Wann ist der Song erschienen?')}ui()},200)}
+ watch=setInterval(()=>{if(me!==run)return;const s=native();if(s.title&&!same(c,s)){halt();log('Nächster Song lief an – angehalten');msg('Song zu Ende! Wann ist er erschienen?');ui()}},700);ui()}
+function halt(){run++;stopTimer();playing=false;N?.pause()}
+function startPos(dur){if(cfg.mode!=='rand'||dur<45000)return 0;if(dur<70000)return Math.floor(Math.random()*(dur-32000));const a=dur*.1,b=dur-35000;return Math.floor(a+Math.random()*Math.max(0,b-a))}
+async function waitSong(c,me,ms){const end=Date.now()+ms;let s={};while(Date.now()<end){await sleep(250);if(me!==run)return null;s=native();if(s.playing&&same(c,s))return s}log('Erwartet: „'+c.t+'“ von „'+c.a+'“. Gefunden: '+short(s));return false}
+async function start(){if(!cur)return;const c=cur;halt();const me=run;$('#play').disabled=true;
+ try{if(!setup())throw new Error('Bitte zuerst den Schritt oben erledigen.');
+  await resolve(c);if(me!==run)return;msg('Starte …');
+  let s=false;for(const[t,a]of[[base(c.t),firstArtist(c.a)],[c.t,c.a]]){log('Starte „'+t+'“ von „'+a+'“');if(!N.play(t,a))throw new Error('Amazon Music antwortet nicht. Bitte kurz öffnen und erneut versuchen.');s=await waitSong(c,me,6000);if(s===null)return;if(s)break}
+  if(!s){halt();throw new Error('Amazon Music hat diesen Song nicht gestartet. Tippe auf „Abspielen“ für einen neuen Versuch.')}
+  log('Läuft: '+short(s));if(cfg.mode==='rand'){for(let k=0;k<8&&!s.dur;k++){await sleep(250);if(me!==run)return;s=native()}const p=startPos(s.dur||0);if(p>0){N.seek(p);log('Sprung auf '+Math.round(p/1000)+' s')}}
+  playing=true;c.started=true;left=30;msg(cfg.mode==='full'?'Hör gut zu …':'Hör gut zu … 30 Sekunden');startTimer()}
+ catch(e){if(me===run||!playing){msg(e.message);log('Hinweis: '+e.message)}}
+ finally{$('#play').disabled=false;ui()}}
+function pauseIt(){halt();msg('Pausiert – tippe auf „Abspielen“, um weiterzuhören.');ui()}
+function resumeIt(){if(!cur)return;if(!cur.started||(left<=0&&cfg.mode!=='full'))return start();const s=native();if(!s.session||!same(cur,s))return start();N.resume();playing=true;msg('Hör gut zu …');startTimer()}
+function loadCard(c){cur=c;left=30;$('#sol').hidden=true;start()}
+window.appPause=()=>{if(playing)pauseIt()};
+window.appResume=()=>{setup();ui()};
+
+$('#play').onclick=resumeIt;$('#pause').onclick=pauseIt;$('#again').onclick=()=>{left=30;start()};
+$('#reveal').onclick=()=>{const el=$('#sol');el.hidden=false;el.textContent='';if(!cur?.t){el.textContent='Siehe Kartenrückseite';return}
+ const b=document.createElement('b'),s=document.createElement('span');b.textContent=cur.t;s.textContent=cur.a+(cur.y?' · '+cur.y:'');el.append(b,s)};
+document.querySelectorAll('input[name=mode]').forEach(r=>{r.checked=r.value===cfg.mode;r.onchange=()=>{cfg.mode=r.value;saveCfg();if(playing)startTimer();ui()}});
+
+/* ---------- Scanner ---------- */
+let stream=null,scanning=false,cams=[];
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+function decode(src,w,h){const s=Math.min(1,900/Math.max(w,h));cv.width=Math.round(w*s);cv.height=Math.round(h*s);cx.drawImage(src,0,0,cv.width,cv.height);return jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height)?.data||null}
+function hit(txt){const c=parse(txt);if(c){closeCam();log('Karte: '+(c.list?c.list+' Nr. '+c.n:'eigene Karte'));loadCard(c);return true}$('#camMsg').textContent='Das ist keine Hitster-Karte.';return false}
+async function startStream(){stream?.getTracks().forEach(t=>t.stop());const v=$('#vid'),c=cfg.camId?{deviceId:{exact:cfg.camId}}:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}};
+ try{stream=await navigator.mediaDevices.getUserMedia({video:c,audio:false})}catch(e){if(cfg.camId){cfg.camId='';saveCfg();return startStream()}throw e}
+ v.srcObject=stream;await v.play().catch(()=>{});try{cams=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch(e){}$('#camSw').hidden=cams.length<2}
+async function openCam(){if(playing)pauseIt();$('#cam').hidden=false;$('#camMsg').textContent='Kamera startet …';scanning=true;
+ try{await startStream();if(!scanning){stream?.getTracks().forEach(t=>t.stop());return}$('#camMsg').textContent='QR-Code der Karte in den Rahmen halten'}catch(e){$('#camMsg').textContent='Kein Kamerazugriff. Bitte der App die Kamera erlauben.';return}
+ const v=$('#vid'),tick=()=>{if(!scanning)return;try{if(v.readyState>=2&&v.videoWidth){const t=decode(v,v.videoWidth,v.videoHeight);if(t&&hit(t))return}}catch(e){}setTimeout(tick,160)};tick()}
+function closeCam(){scanning=false;stream?.getTracks().forEach(t=>t.stop());stream=null;$('#cam').hidden=true}
+$('#camSw').onclick=async()=>{const c=stream?.getVideoTracks()[0]?.getSettings?.().deviceId,i=cams.findIndex(d=>d.deviceId===c);cfg.camId=cams[(i+1)%cams.length].deviceId;saveCfg();try{await startStream()}catch(e){}};
+$('#camX').onclick=closeCam;$('#scan').onclick=openCam;
+const disc=()=>!cur?openCam():playing?pauseIt():resumeIt();$('#disc').onclick=disc;$('#disc').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();disc()}};
+{const mk=n=>Array.from({length:n},(_,i)=>`<i style="height:${30+Math.round(Math.abs(Math.sin(i*1.7+n))*70)}%;animation-delay:${(i*.13)%.9}s"></i>`).join('');document.querySelectorAll('.eq').forEach(e=>e.innerHTML=mk(3));$('.floor').innerHTML=mk(28)}
+
+/* ---------- Einstellungen ---------- */
+function renderSet(){const s=native(),L=lists(),n=Object.values(L).reduce((a,b)=>a+b,0),o=Object.keys(LS.get('set',{})).length;
+ $('#st').textContent=!N?'Vorschau ohne Android-App':`Amazon Music ${s.installed?s.version:'fehlt'} · Steuerung ${s.access?'erlaubt ✓':'nicht erlaubt'} · Player ${s.session?'bereit ✓':'nicht aktiv'}`;
+ $('#lsI').textContent=n?`${Object.keys(L).length} Listen mit ${n} Songs auf dem Gerät.`:'Noch keine Liste geladen. Beim ersten Scan passiert das automatisch.';$('#ownI').textContent=o?`${o} eigene Songs geladen.`:'Noch keine Set-Datei geladen.'}
+$('#gear').onclick=()=>{renderSet();log('');LOG.pop();$('#set').showModal()};$('#setX').onclick=()=>$('#set').close();$('#set').addEventListener('close',()=>{setup();ui()});
+$('#lsB').onclick=async()=>{$('#lsB').disabled=true;let ok=0,bad=[];for(const n of DE){$('#lsI').textContent='Lade '+n+' …';try{await loadList(n);ok++}catch(e){bad.push(n);log(n+': '+e.message)}}$('#lsB').disabled=false;renderSet();if(bad.length)$('#lsI').textContent+=` ${bad.length} Listen gingen nicht (siehe Protokoll).`};
+$('#ownB').onclick=()=>$('#ownF').click();
+$('#ownF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text()),o={};if(!Array.isArray(d.songs))throw 0;for(const s of d.songs){const id=(/track[:/]([A-Za-z0-9]{22})/.exec(s.uri||'')||[])[1];if(id&&s.t)o[id]=[s.t,s.a||'',+s.y||0]}
+  if(!Object.keys(o).length)throw 0;if(!LS.set('set',o))throw 0;renderSet()}catch(x){$('#ownI').textContent='Das ist keine passende Set-Datei aus der Kinder-Hitster-App.'}};
+$('#accB').onclick=()=>N?.openAccess();$('#infB').onclick=$('#suInf').onclick=()=>N?.openAppInfo();
+const T=(id,f)=>$(id).onclick=async()=>{if(!N){log('Nur in der Android-App möglich.');return}log(f()?'gesendet':'Amazon Music antwortet nicht (Player nicht aktiv?)');await sleep(1500);log(short(native()))};
+T('#tPlay',()=>{const t=$('#tT').value.trim(),a=$('#tA').value.trim();log('Test: Start „'+t+'“ von „'+a+'“');return N.play(t,a)});T('#tSeek',()=>{log('Test: Sprung auf 1:00');return N.seek(60000)});T('#tPause',()=>{log('Test: Pause');return N.pause()});T('#tRes',()=>{log('Test: Weiter');return N.resume()});
+$('#logC').onclick=()=>{const s=native();N?.copy(`EF Hitster Amazon 0.1 · ${N.device()} · Amazon Music ${s.version||'–'} · Zugriff ${s.access} · Aktionen ${s.actions??'–'}\n`+LOG.join('\n'));$('#logC').textContent='Kopiert'};
+setup();ui();setInterval(()=>{if(!playing&&!document.hidden&&!$('#setup').hidden)setup()},1500);
+}
+</script>
+</body>
+</html>
